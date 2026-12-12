@@ -1,295 +1,48 @@
 <!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nexus Infrastructure Monitor - Dash</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="dashboard-container">
-      <aside class="sidebar">
-        <div class="sidebar-brand">
-          <div class="brand-icon"><i class="fa-solid fa-circle-nodes"></i></div>
-          <div class="brand-text">Nexus<span>.IO</span></div>
-        </div>
-        <nav class="sidebar-menu">
-          <a href="#" class="menu-item active" data-target="page-overview"
-            ><i class="fa-solid fa-chart-pie"></i> Overview</a
-          >
-          <a href="#" class="menu-item" data-target="page-nodes"
-            ><i class="fa-solid fa-server"></i> Core Nodes</a
-          >
-          <a href="#" class="menu-item" data-target="page-firewall"
-            ><i class="fa-solid fa-shield-halved"></i> Firewall & Auth</a
-          >
-          <a href="#" class="menu-item" data-target="page-terminal"
-            ><i class="fa-solid fa-terminal"></i> Terminal Console</a
-          >
-          <a href="#" class="menu-item" data-target="page-settings"
-            ><i class="fa-solid fa-gear"></i> Settings</a
-          >
-        </nav>
-        <div class="sidebar-footer">
-          <div class="status-indicator online"></div>
-          <div class="status-text">System Secure</div>
-        </div>
-      </aside>
-
-      <main class="main-content">
-        <header class="top-navbar">
-          <div class="page-title">
-            <h1 id="dynamic-title">Infrastructure Diagnostics</h1>
-            <p id="dynamic-subtitle">
-              Real-time telemetry and network optimization array.
-            </p>
-          </div>
-          <div class="header-actions">
-            <div class="search-box">
-              <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="text" placeholder="Search nodes, IPs, or logs..." />
-            </div>
-            <div class="server-selector">
-              <span class="pulse-dot"></span>
-              <select id="node-select">
-                <option value="makassar-core">MKS-Core-Primary</option>
-                <option value="jakarta-edge">JKT-Edge-Router</option>
-                <option value="sg-cloud">SG-Cloud-Bridge</option>
-              </select>
-            </div>
-          </div>
-        </header>
-
-        <div id="page-overview" class="page-section active">
-          <div class="bento-grid">
-            <div class="bento-card meter-card">
-              <div class="card-header">
-                <h3><i class="fa-solid fa-microchip"></i> CPU Cluster Load</h3>
-                <span class="metric-value" id="cpu-val">42%</span>
-              </div>
-              <div class="progress-bar-container">
-                <div
-                  class="progress-fill"
-                  id="cpu-bar"
-                  style="width: 42%"
-                ></div>
-              </div>
-              <div class="card-footer-metrics">
-                <span>Core Temp: <strong id="cpu-temp">48°C</strong></span>
-                <span>Threads: <strong>64/64 Active</strong></span>
-              </div>
-            </div>
-
-            <div class="bento-card meter-card">
-              <div class="card-header">
-                <h3><i class="fa-solid fa-memory"></i> Memory Allocation</h3>
-                <span class="metric-value" id="ram-val">68.4%</span>
-              </div>
-              <div class="progress-bar-container">
-                <div
-                  class="progress-fill ram-fill"
-                  id="ram-bar"
-                  style="width: 68.4%"
-                ></div>
-              </div>
-              <div class="card-footer-metrics">
-                <span>Allocated: <strong id="ram-used">11.2 GB</strong></span>
-                <span>Total: <strong>16.0 GB</strong></span>
-              </div>
-            </div>
-
-            <div class="bento-card large-card graph-card">
-              <div class="card-header">
-                <div>
-                  <h3>
-                    <i class="fa-solid fa-network-wired"></i> Live Bandwidth
-                    Telemetry
-                  </h3>
-                </div>
-                <div class="traffic-status">
-                  <span class="legend-in"
-                    ><i class="fa-solid fa-arrow-down"></i>
-                    <span id="speed-in">42.5 Mbps</span></span
-                  >
-                  <span class="legend-out"
-                    ><i class="fa-solid fa-arrow-up"></i>
-                    <span id="speed-out">18.1 Mbps</span></span
-                  >
-                </div>
-              </div>
-              <div class="chart-wrapper">
-                <canvas id="trafficChart"></canvas>
-              </div>
-            </div>
-
-            <div class="bento-card status-card">
-              <h3><i class="fa-solid fa-gauge-high"></i> Node Latency</h3>
-              <div class="latency-display">
-                <div class="latency-main">
-                  <span class="number" id="latency-val">14</span>
-                  <span class="unit">ms</span>
-                </div>
-                <div class="status-badge stable">Stable</div>
-              </div>
-              <div class="mini-metrics">
-                <div class="m-item">
-                  <span>Packet Loss</span><strong id="loss-val">0.00%</strong>
-                </div>
-                <div class="m-item">
-                  <span>Uptime</span><strong>99.998%</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="bento-card medium-card logs-card">
-              <div class="card-header">
-                <h3>
-                  <i class="fa-solid fa-rectangle-list"></i> Security & Core
-                  Incident Logs
-                </h3>
-                <span class="live-tag">LIVE FEED</span>
-              </div>
-              <div class="logs-wrapper" id="logs-container"></div>
-            </div>
-          </div>
-        </div>
-
-        <div id="page-nodes" class="page-section hidden">
-          <div class="bento-card full-width">
-            <div class="table-container">
-              <table class="modern-table">
-                <thead>
-                  <tr>
-                    <th>Node ID</th>
-                    <th>Region</th>
-                    <th>IP Address</th>
-                    <th>Load</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>MKS-Core-Primary</td>
-                    <td>Makassar, ID</td>
-                    <td>192.168.1.10</td>
-                    <td>45%</td>
-                    <td><span class="badge badge-green">Online</span></td>
-                  </tr>
-                  <tr>
-                    <td>JKT-Edge-Router</td>
-                    <td>Jakarta, ID</td>
-                    <td>10.0.0.25</td>
-                    <td>82%</td>
-                    <td><span class="badge badge-yellow">Heavy</span></td>
-                  </tr>
-                  <tr>
-                    <td>SG-Cloud-Bridge</td>
-                    <td>Singapore</td>
-                    <td>172.16.4.8</td>
-                    <td>12%</td>
-                    <td><span class="badge badge-green">Online</span></td>
-                  </tr>
-                  <tr>
-                    <td>BTH-Backup-01</td>
-                    <td>Batam, ID</td>
-                    <td>10.0.0.99</td>
-                    <td>0%</td>
-                    <td><span class="badge badge-red">Offline</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <div id="page-firewall" class="page-section hidden">
-          <div class="bento-grid">
-            <div class="bento-card large-card">
-              <h3>
-                <i class="fa-solid fa-shield-virus"></i> Active Threats Blocked
-              </h3>
-              <div class="threat-list" id="threat-list"></div>
-            </div>
-            <div class="bento-card status-card">
-              <h3><i class="fa-solid fa-user-lock"></i> Auth Failures</h3>
-              <h1 class="huge-number text-danger">128</h1>
-              <p class="text-muted">Attempts in last 24h</p>
-            </div>
-          </div>
-        </div>
-
-        <div id="page-terminal" class="page-section hidden">
-          <div class="terminal-window bento-card">
-            <div class="terminal-header">
-              <span class="dot red"></span><span class="dot yellow"></span
-              ><span class="dot green"></span>
-              <span class="title">root@nexus-core:~</span>
-            </div>
-            <div class="terminal-body" id="terminal-output">
-              <div>Welcome to NexusOS v2.4.0 (GNU/Linux 6.1.0-amd64)</div>
-              <div>Type 'help' for a list of available commands.</div>
-            </div>
-            <div class="terminal-input-line">
-              <span class="prompt">root@nexus-core:~#</span>
-              <input
-                type="text"
-                id="terminal-input"
-                autocomplete="off"
-                spellcheck="false"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div id="page-settings" class="page-section hidden">
-          <div class="bento-card config-card">
-            <h3>
-              <i class="fa-solid fa-sliders"></i> Global System Configuration
-            </h3>
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Auto-Scaling Cluster</h4>
-                <p>Automatically provision new nodes when CPU > 80%</p>
-              </div>
-              <label class="toggle-switch">
-                <input type="checkbox" checked />
-                <span class="slider"></span>
-              </label>
-            </div>
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Strict Firewall Mode</h4>
-                <p>Drop all ICMP packets and restrict SSH to trusted IPs</p>
-              </div>
-              <label class="toggle-switch">
-                <input type="checkbox" />
-                <span class="slider"></span>
-              </label>
-            </div>
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Real-time Telemetry Analytics</h4>
-                <p>Send diagnostic data to central AI monitor</p>
-              </div>
-              <label class="toggle-switch">
-                <input type="checkbox" checked />
-                <span class="slider"></span>
-              </label>
-            </div>
-            <button class="btn-primary mt-20">Save Configuration</button>
-          </div>
-        </div>
-      </main>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+<header class="top">
+  <a class="back" href="https://4shman.github.io/New-Portofilio-/" data-i18n="back"></a>
+  <b class="display logo">Meridian</b>
+  <select id="node" aria-label="Node"></select>
+  <div class="lang"><button data-l="en">EN</button><button data-l="id">ID</button></div>
+</header>
+<nav class="tabs">
+  <button data-v="overview" aria-pressed="true" data-i18n="t_overview"></button>
+  <button data-v="nodes" aria-pressed="false" data-i18n="t_nodes"></button>
+  <button data-v="console" aria-pressed="false" data-i18n="t_console"></button>
+</nav>
+<main>
+  <section id="v-overview">
+    <div class="kpis">
+      <div class="box"><span class="muted" data-i18n="cpu"></span><b id="k-cpu"></b></div>
+      <div class="box"><span class="muted" data-i18n="ram"></span><b id="k-ram"></b></div>
+      <div class="box"><span class="muted" data-i18n="lat"></span><b id="k-lat"></b></div>
+      <div class="box"><span class="muted" data-i18n="loss"></span><b id="k-loss"></b></div>
     </div>
-    <script src="script.js"></script>
-  </body>
-</html>
+    <div class="cols">
+      <div class="box"><h2 data-i18n="bw"></h2><p class="small"><span class="in" data-i18n="inb"></span> <span class="out" data-i18n="outb"></span></p><canvas id="bw"></canvas></div>
+      <div class="box"><h2 data-i18n="events"></h2><ul id="ev"></ul></div>
+    </div>
+  </section>
+  <section id="v-nodes" hidden>
+    <div class="box"><table><thead><tr><th data-i18n="h_id"></th><th data-i18n="h_region"></th><th>IP</th><th data-i18n="h_status"></th></tr></thead><tbody id="nodes"></tbody></table></div>
+  </section>
+  <section id="v-console" hidden>
+    <div class="box term"><div id="out"></div><div class="prompt"><span>$</span><input id="cmd" autocomplete="off" spellcheck="false" data-i18n-ph="cmd"></div></div>
+  </section>
+  <p class="note muted" data-i18n="note"></p>
+</main>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body></html>
